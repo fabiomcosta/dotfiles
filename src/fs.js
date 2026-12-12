@@ -2,7 +2,7 @@ import { question } from 'zx';
 import path from 'path';
 import * as fs from 'fs/promises';
 import { OK, WARN, ERROR, INFO, hl } from './log.js';
-import { dir, home, metahome, DIR, HOME } from './path.js';
+import { dir, home, metahome, secretshome, DIR, HOME } from './path.js';
 
 async function prompt(_question) {
   const answer = await question(`${_question} [yN] `);
@@ -104,4 +104,8 @@ export async function createHomeSymlink(_path) {
 
 export async function createMetaHomeSymlink(_path) {
   await createSymlinkFor(home(_path), metahome(_path));
+}
+
+export async function createSecretsHomeSymlink(_path) {
+  await createSymlinkFor(home(_path), secretshome(_path));
 }

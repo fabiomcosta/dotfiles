@@ -11,11 +11,13 @@ import {
   createSymlinkFor,
   createHomeSymlink,
   createMetaHomeSymlink,
+  createSecretsHomeSymlink,
 } from './src/fs.js';
 import { OK, WARN, ERROR, hl } from './src/log.js';
 import { commandExists, $silent } from './src/shell.js';
 import { dir, home, metahome, secrets, DIR } from './src/path.js';
 import { setupCron } from './src/cron.js';
+import { setupBitwardenSshAgentSocket } from './src/bitwarden.js';
 
 async function main() {
   const IS_MACOS = os.platform() === 'darwin';
@@ -81,6 +83,7 @@ async function main() {
     await createHomeSymlink('.config/rio');
     await createHomeSymlink('.config/ghostty');
     await createHomeSymlink('.config/alacritty/alacritty.toml');
+    await setupBitwardenSshAgentSocket();
   }
 
   await createHomeSymlink('.vim');
@@ -97,6 +100,8 @@ async function main() {
   await createSymlinkFor(home('.config/nvim/init.vim'), dir('.vimrc'));
 
   await createMetaHomeSymlink('.config/nvim/lua/secrets');
+  await createSecretsHomeSymlink('.ssh/config');
+  await createSecretsHomeSymlink('.ssh/ids');
 
   console.log(
     'Setting rebase to be the default for the master branch on this repo...'
