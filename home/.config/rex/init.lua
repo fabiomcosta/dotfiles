@@ -157,6 +157,8 @@ rex.action{
     rex.client.queue("client.setting.terminal.typography.font", { value = "JetBrainsMono Nerd Font Mono" })
     rex.client.queue("client.setting.terminal.typography.size", { value = 12 })
     rex.client.queue("client.setting.terminal.advanced_fonts.ligatures", { value = false })
+    -- equivalent of ghostty's font-thicken: without it colors look less saturated than ghostty
+    rex.client.queue("client.setting.terminal.advanced_fonts.smoothing", { value = true })
     rex.client.queue("client.setting.terminal.cursor.style", { value = "block" })
     rex.client.queue("client.setting.terminal.cursor.shaders", { value = true })
     rex.client.queue("client.setting.terminal.cursor.shader", { value = "warp" })
