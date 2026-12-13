@@ -58,7 +58,6 @@ async function main() {
   } else {
     await createMetaHomeSymlink('bin/dev-with-fileproxy');
     await createMetaHomeSymlink('bin/local-file-proxy-for-od');
-    await createHomeSymlink('.config/opencode');
   }
 
   if (IS_MACOS && !IS_REMOTE_SSH) {
