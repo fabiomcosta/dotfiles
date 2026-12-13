@@ -167,6 +167,8 @@ rex.action{
     rex.client.queue("client.setting.terminal.scrolling.smooth", { value = true })
     rex.client.queue("client.setting.interface.panes.density", { value = "compact" })
     rex.client.queue("client.setting.interface.panes.headers", { value = "hidden" })
+    -- left/right space around terminal text (6 looks right in full-screen programs like hunk)
+    rex.client.queue("client.setting.interface.pane_padding.horizontal", { value = 6 })
     rex.client.queue("client.setting.interface.toolbar.auto_hide_toolbar", { value = "always_show" })
 
     -- MANUAL STEP (can't be set from here): Settings > Interface > Toolbar > Toolbar layout > Below.
