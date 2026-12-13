@@ -166,5 +166,11 @@ rex.action{
     -- scrolling and layout
     rex.client.queue("client.setting.terminal.scrolling.smooth", { value = true })
     rex.client.queue("client.setting.interface.panes.density", { value = "compact" })
+    rex.client.queue("client.setting.interface.panes.headers", { value = "hidden" })
+    rex.client.queue("client.setting.interface.toolbar.auto_hide_toolbar", { value = "always_show" })
+
+    -- MANUAL STEP (can't be set from here): Settings > Interface > Toolbar > Toolbar layout > Below.
+    -- The toolbar.layout action only accepts above/left/right. With the toolbar below, the macOS
+    -- window buttons (close/minimize/zoom) disappear from the tab row.
   end,
 }
