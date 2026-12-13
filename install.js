@@ -102,6 +102,7 @@ async function main() {
   await createMetaHomeSymlink('.config/nvim/lua/secrets');
   await createSecretsHomeSymlink('.ssh/config');
   await createSecretsHomeSymlink('.ssh/ids');
+  await createSecretsHomeSymlink('bin/wake-bazzite');
 
   console.log(
     'Setting rebase to be the default for the master branch on this repo...'
