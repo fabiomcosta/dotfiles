@@ -19,8 +19,7 @@ set SECRETS_PATH "$DOTFILES_PATH/secrets"
 source "$SECRETS_PATH/config.fish"
 
 set -x OPENROUTER_API_KEY (cat $SECRETS_PATH/openrouter.token)
-set -x NPM_TOKEN (cat $SECRETS_PATH/gh_cloudia_personal.token)
-set -x GH_TOKEN (cat $SECRETS_PATH/gh_cloudia_personal.token)
+set -x NPM_TOKEN (cat $SECRETS_PATH/gh_cloudia_read_packages.token)
 
 # On Meta machines, a warning message is shown when running the brew command
 # and the PATH doesn't have one of the alternative paths inside it already.
