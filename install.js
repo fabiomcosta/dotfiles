@@ -79,10 +79,8 @@ async function main() {
 
   // Generally for GUI (apps) related config files
   if (!IS_REMOTE_SSH) {
-    await createHomeSymlink('.config/rio');
     await createHomeSymlink('.config/ghostty');
     await createHomeSymlink('.config/rex');
-    await createHomeSymlink('.config/alacritty/alacritty.toml');
     await setupBitwardenSshAgentSocket();
   }
 

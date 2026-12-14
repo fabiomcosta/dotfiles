@@ -1,8 +1,0 @@
-theme = "dracula"
-
-[fonts]
-family = "JetBrainsMono Nerd Font Mono"
-size = 12
-
-[window]
-decorations = "disabled"
