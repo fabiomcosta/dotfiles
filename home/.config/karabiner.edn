@@ -405,7 +405,7 @@
         [:c [:hsl "Discord"]]
         [:f [:hsl "Finder"]]
         [:m [:hsl "Gmail"]]
-        [:t [:hsl "Ghostty"]]
+        [:t [:hsl2 "Rex" "Ghostty"]]
         [:n [:hsl "Notion"]]
         [:v [:hsl2 "Google Meet" "zoom.us" ]]
         [:w [:hsl "WhatsApp"]]
