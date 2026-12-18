@@ -8,16 +8,13 @@ return {
     dependencies = { 'LiadOz/nvim-dap-repl-highlights' },
 
     lazy = false,
-    branch = 'master',
+    -- The `main` branch is a full rewrite that requires nvim 0.12+ and the
+    -- tree-sitter CLI. Highlight and indent are not enabled automatically
+    -- anymore, see the FileType autocmd below.
+    branch = 'main',
     config = function()
       utils.setup_proxy()
-      -- require('nvim-treesitter.parsers').get_parser_configs().hgcommit = {
-      --   install_info = {
-      --     url = 'https://github.com/fabiomcosta/tree-sitter-hg-commit',
-      --     files = { 'src/parser.c' },
-      --     branch = 'master',
-      --   },
-      -- }
+
       -- This is needed to make the neotest-testrunner adapter work
       -- neotest uses Plenary's filetype function to define the filetype
       -- of a buffer based on their filename, which works in most cases
@@ -28,74 +25,69 @@ return {
       -- flow and jsx code.
       vim.treesitter.language.register('tsx', 'javascript')
 
-      -- markdown injections are buggy ATM and I don't know how to properly
-      -- debug the issue.
-      vim.treesitter.query.set('markdown', 'injections', '')
+      local ts = require('nvim-treesitter')
+      ts.setup({
+        install_dir = vim.fs.joinpath(vim.fn.stdpath('data'), 'site'),
+      })
+      -- Lets nvim-dap-repl-highlights register the dap_repl parser before we
+      -- try to install it, otherwise it is skipped as an unsupported language.
+      vim.api.nvim_exec_autocmds('User', { pattern = 'TSUpdate' })
+      -- Async, and a no-op for the parsers that are already installed.
+      ts.install({
+        'javascript',
+        'typescript',
+        'tsx',
+        'lua',
+        'html',
+        'fish',
+        'json',
+        'yaml',
+        'scss',
+        'css',
+        'python',
+        'bash',
+        'erlang',
+        'graphql',
+        'hack',
+        'vim',
+        'regex',
+        'markdown',
+        'markdown_inline',
+        'dap_repl',
+        'query',
+        'vimdoc',
+        'kotlin',
+        'toml',
+        'ini',
+      })
 
-      require('nvim-treesitter.configs').setup({
-        parser_install_dir = vim.fs.joinpath(vim.fn.stdpath('data'), 'site'),
-        ensure_installed = {
-          'javascript',
-          'typescript',
-          'tsx',
-          'lua',
-          'html',
-          'fish',
-          'json',
-          'yaml',
-          'scss',
-          'css',
-          'python',
-          'bash',
-          'erlang',
-          'graphql',
-          'hack',
-          'vim',
-          'regex',
-          'markdown',
-          'markdown_inline',
-          'dap_repl',
-          'hgcommit',
-          'query',
-          'vimdoc',
-          'kotlin',
-          'toml',
-          'ini',
-        },
-        highlight = {
-          enable = true,
-          disable = { 'c' },
-        },
-        indent = {
-          enable = true,
-          disable = { 'c', 'org' },
-        },
-        autotag = {
-          enable = true,
-        },
-        -- refactor = {
-        --   highlight_definitions = { enable = true },
-        --   smart_rename = {
-        --     enable = true,
-        --     keymaps = {
-        --       smart_rename = '<LEADER>rn',
-        --     },
-        --   },
-        -- },
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('treesitter_start', {}),
+        callback = function(args)
+          local lang = vim.treesitter.language.get_lang(args.match)
+          if not lang then
+            return
+          end
+          -- Fails when there is no parser installed for this language.
+          if not pcall(vim.treesitter.start, args.buf, lang) then
+            return
+          end
+          if vim.treesitter.query.get(lang, 'indents') then
+            vim.bo[args.buf].indentexpr =
+              "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
       })
     end,
     build = function()
       utils.setup_proxy()
-      require('nvim-treesitter.install').update()()
+      require('nvim-treesitter').update()
     end,
   },
-  -- {
-  --   'nvim-treesitter/nvim-treesitter-refactor',
-  --   dependencies = { 'nvim-treesitter/nvim-treesitter' },
-  -- },
   {
     'windwp/nvim-ts-autotag',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
+    opts = {},
   },
   {
     'JoosepAlviste/nvim-ts-context-commentstring',

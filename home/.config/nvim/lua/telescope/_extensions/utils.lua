@@ -20,19 +20,14 @@ local function system(opts)
 end
 
 local function attach_ts_parser(bufnr, path)
-  local is_ts_loaded, ts_configs = pcall(require, 'nvim-treesitter.configs')
-  if not is_ts_loaded then
-    return
-  end
-  local ts_parsers = require('nvim-treesitter.parsers')
   local ft = filetype.detect_from_extension(path)
-  local lang = ts_parsers.ft_to_lang(ft)
-  -- errrr...
-  lang = lang == 'php' and 'hack' or lang
-  if not ts_configs.is_enabled('highlight', lang, bufnr) then
+  -- Respects vim.treesitter.language.register (e.g. php -> hack).
+  local lang = ft and vim.treesitter.language.get_lang(ft)
+  if not lang then
     return false
   end
-  vim.treesitter.highlighter.new(ts_parsers.get_parser(bufnr, lang))
+  -- Fails when there is no parser installed for this language.
+  return pcall(vim.treesitter.start, bufnr, lang)
 end
 
 local function file_maker(filepath, bufnr, opts)
